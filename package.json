@@ -1,0 +1,16 @@
+{
+  "name": "risk-bounded-trading-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic, risk-bounded autonomous trading agent for HSK Chain Horizon Hackathon (Track 1)",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "python3 tests/test_contract.py",
+    "eval": "python3 scripts/evaluate.py",
+    "demo": "bash run_demo.sh"
+  },
+  "dependencies": {
+    "solc": "^0.8.28",
+    "ethers": "^6.13.0"
+  }
+}
