@@ -47,10 +47,31 @@ Deploy bytecode                 4711 bytes (~0.15 HSK / $0.01 on mainnet)
 ```
 Tests: **14 passed / 0 failed**.
 
+## Day-2 — REAL on-chain transactions (local HSK-compatible chain, chainId 133)
+Run: `npx hardhat run scripts/deploy-and-test.js` (hardhat in-process EVM, chainId 133).
+
+| Item | Value |
+|---|---|
+| Contract | `0x5FbDB2315678afecb367f032d93F642f64180aa3` |
+| Deploy tx | `0x0f488874a27f82c88ac15a774da5ab162aa573d804695fed79997d44c8c552c7` |
+| TX1 valid | `0x736eb59505d6aa912ea2847dbb573f009e47067641e27b793b467e3260db9141` — status 1, gas 202697, event `TradeExecuted`, receipt stored on-chain |
+| TX2 dangerous | reverted on-chain with `SlippageTooHigh(80, 50)` — guardrail enforced by EVM |
+| Circuit breaker | reverted with `LossLimitHit(0.3 HSK, 0.25 HSK)` — audit events emitted |
+
+Explorer for the real HSK testnet (once funded): https://testnet-explorer.hskchain.net
+Burner address to fund: `0xe942716E673984119AFa4252767b7A1662264C53` (key stored outside Git).
+One-command switch: `HSK_PRIVATE_KEY=<key> npx hardhat run scripts/deploy-and-test.js --network hskTestnet`
+
+## Optional HSKSwap adapter (bonus, modular)
+`contracts/interfaces/IUniswapV2Router.sol` declares `swapExactTokensForTokens` and
+`getAmountsOut` — compatible with UniswapV2-style routers including HSKSwap.
+Importing it does NOT change the deterministic core or add any dependency.
+
 ## Honest limits
-- Dry-run only: no live DEX orders, no mainnet/testnet transaction yet (Day 2/3 work).
+- On-chain demo runs on Hardhat local EVM with HSK's chainId 133; a real HSK testnet
+  run is pending faucet funding (faucet requires human reCAPTCHA from this network).
 - The price feed is a seeded synthetic walk, not real market data — determinism over realism.
-- HSKSwap integration is optional (bonus), not implemented in Day 1.
+- HSKSwap router calls are not broadcast; only the interface/adapter is provided.
 - Profitability is explicitly not a judging criterion; we optimize for safety and measurability.
 
 ## Network facts (for Day 2/3)

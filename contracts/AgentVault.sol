@@ -122,9 +122,12 @@ contract AgentVault {
         if (pnl < 0) {
             uint256 loss = uint256(-pnl);
             if (dailyPnl >= dailyLossLimit || loss > dailyLossLimit - dailyPnl) {
+                // A reverting tx rolls back storage, so "halting" on-chain here
+                // would not persist. Emit an auditable rejection event instead:
+                // the off-chain agent latches its own breaker on this signal and
+                // calls setHalted() explicitly if a hard stop is required.
+                emit TradeRejected(signalId, "DAILY_LOSS_CIRCUIT_BREAKER");
                 emit CircuitBreakerTripped(lastDay, dailyPnl, dailyLossLimit);
-                halted = true;
-                emit Halted(true);
                 revert LossLimitHit(dailyPnl + loss, dailyLossLimit);
             }
             dailyPnl += loss;

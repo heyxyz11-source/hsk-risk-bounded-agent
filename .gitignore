@@ -2,6 +2,12 @@ node_modules/
 __pycache__/
 *.pyc
 build/
+artifacts/
+cache/
 out/
 *.log
+.env
+*.key
+*.env
+keys/
 .DS_Store

@@ -57,6 +57,9 @@ class Policy:
         # projected loss check (a SELL below entry implies loss)
         projected_loss = s.amount * max(0.0, -s.drift)
         if self.daily_pnl + projected_loss >= self.daily_loss_limit:
+            # On-chain, a reverted tx rolls back state. The audit trail is the
+            # TradeRejected event emitted by logRejection() before the agent skips
+            # the trade; the breaker itself is latched off-chain and in Policy.
             self.halted = True
             return Decision(s.id, "REJECT", "DAILY_LOSS_CIRCUIT_BREAKER")
         self.traded += 1
