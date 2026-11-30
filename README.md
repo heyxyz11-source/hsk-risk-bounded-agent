@@ -47,7 +47,18 @@ Deploy bytecode                 4711 bytes (~0.15 HSK / $0.01 on mainnet)
 ```
 Tests: **14 passed / 0 failed**.
 
-## Day-2 — REAL on-chain transactions (local HSK-compatible chain, chainId 133)
+## ✅ REAL HSK Testnet deployment (Chain ID 133) — 2026-11-30
+Verified on-chain via RPC and explorer (HTTP 200):
+
+| Item | Value |
+|---|---|
+| Contract | `0x6c4FfA699dAFe05BFE24C927763ED8c5506B05cd` ([explorer](https://testnet-explorer.hskchain.net/address/0x6c4FfA699dAFe05BFE24C927763ED8c5506B05cd)) — 8044 bytes of code |
+| Deploy tx | `0x1a64f1494080e7404ece559e2695e9e36850b31dda11ac1b39321719669348c9` ([explorer](https://testnet-explorer.hskchain.net/tx/0x1a64f1494080e7404ece559e2695e9e36850b31dda11ac1b39321719669348c9)) — status 1 |
+| TX1 valid | `0xbb9e9c0d8c0be05279e7e15c16f605857d640d8cd631e4f8a01fca5933b7190b` ([explorer](https://testnet-explorer.hskchain.net/tx/0xbb9e9c0d8c0be05279e7e15c16f605857d640d8cd631e4f8a01fca5933b7190b)) — status 1, gas 202697, event `TradeExecuted`, receipt on-chain |
+| TX2 dangerous | reverted on-chain by `SlippageTooHigh` guardrail (no funds lost) |
+| Circuit breaker | reverted on-chain by `LossLimitHit` with audit events |
+
+## Local HSK-compatible chain (chainId 133) reproducible rehearsal
 Run: `npx hardhat run scripts/deploy-and-test.js` (hardhat in-process EVM, chainId 133).
 
 | Item | Value |
